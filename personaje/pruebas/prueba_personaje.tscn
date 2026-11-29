@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://personaje/personaje.tscn" id="1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Mat_cielo"]
+
+[sub_resource type="Sky" id="Cielo"]
+sky_material = SubResource("Mat_cielo")
+
+[sub_resource type="Environment" id="Entorno"]
+background_mode = 2
+sky = SubResource("Cielo")
+
+[sub_resource type="StandardMaterial3D" id="Mat_pasto"]
+albedo_color = Color(0.35, 0.6, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_caja"]
+albedo_color = Color(0.75, 0.6, 0.4, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_piso"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="Mesh_piso"]
+material = SubResource("Mat_pasto")
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="Shape_caja_baja"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_caja_baja"]
+material = SubResource("Mat_caja")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_caja_alta"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_caja_alta"]
+material = SubResource("Mat_caja")
+size = Vector3(2, 2, 2)
+
+[node name="PruebaPersonaje" type="Node3D"]
+
+[node name="Entorno" type="WorldEnvironment" parent="."]
+environment = SubResource("Entorno")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Piso" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Forma" type="CollisionShape3D" parent="Piso"]
+shape = SubResource("Shape_piso")
+
+[node name="Malla" type="MeshInstance3D" parent="Piso"]
+mesh = SubResource("Mesh_piso")
+
+[node name="CajaBaja" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -4)
+
+[node name="Forma" type="CollisionShape3D" parent="CajaBaja"]
+shape = SubResource("Shape_caja_baja")
+
+[node name="Malla" type="MeshInstance3D" parent="CajaBaja"]
+mesh = SubResource("Mesh_caja_baja")
+
+[node name="CajaAlta" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -6)
+
+[node name="Forma" type="CollisionShape3D" parent="CajaAlta"]
+shape = SubResource("Shape_caja_alta")
+
+[node name="Malla" type="MeshInstance3D" parent="CajaAlta"]
+mesh = SubResource("Mesh_caja_alta")
+
+[node name="Personaje" parent="." instance=ExtResource("1")]
