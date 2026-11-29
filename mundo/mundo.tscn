@@ -1,23 +1,45 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://mundo/mundo.gd" id="1"]
 
-[sub_resource type="PlaneMesh" id="Mesh_piso"]
-size = Vector2(80, 80)
+[sub_resource type="StandardMaterial3D" id="Mat_terreno"]
+vertex_color_use_as_albedo = true
 
-[sub_resource type="WorldBoundaryShape3D" id="Shape_piso"]
+[sub_resource type="PlaneMesh" id="Mesh_agua"]
+size = Vector2(2000, 2000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_agua"]
+albedo_color = Color(0.12, 0.38, 0.62, 1)
+roughness = 0.2
+
+[sub_resource type="ProceduralSkyMaterial" id="Cielo_mat"]
+sky_top_color = Color(0.22, 0.47, 0.85, 1)
+sky_horizon_color = Color(0.66, 0.79, 0.92, 1)
+
+[sub_resource type="Sky" id="Cielo"]
+sky_material = SubResource("Cielo_mat")
+
+[sub_resource type="Environment" id="Ambiente"]
+background_mode = 2
+sky = SubResource("Cielo")
 
 [node name="Mundo" type="Node3D" groups=["mundo"]]
 script = ExtResource("1")
 
-[node name="PisoTemporal" type="StaticBody3D" parent="."]
+[node name="Terreno" type="StaticBody3D" parent="."]
 
-[node name="Forma" type="CollisionShape3D" parent="PisoTemporal"]
-shape = SubResource("Shape_piso")
+[node name="Malla" type="MeshInstance3D" parent="Terreno"]
+material_override = SubResource("Mat_terreno")
 
-[node name="Malla" type="MeshInstance3D" parent="PisoTemporal"]
-mesh = SubResource("Mesh_piso")
+[node name="Forma" type="CollisionShape3D" parent="Terreno"]
+
+[node name="Agua" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_agua")
+surface_material_override/0 = SubResource("Mat_agua")
 
 [node name="Sol" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 10, 0)
+transform = Transform3D(0.5, -0.496732, 0.709407, 0, 0.819152, 0.573576, -0.866025, -0.286788, 0.409576, 0, 20, 0)
 shadow_enabled = true
+
+[node name="Entorno" type="WorldEnvironment" parent="."]
+environment = SubResource("Ambiente")
