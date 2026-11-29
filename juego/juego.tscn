@@ -1,6 +1,17 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://juego/juego.gd" id="1"]
+[ext_resource type="PackedScene" path="res://juego/obstaculo.tscn" id="2"]
 
 [node name="Juego" type="Node"]
 script = ExtResource("1")
+
+[node name="ObstaculoBezier" parent="." instance=ExtResource("2")]
+tipo = 0
+puntos = PackedVector2Array(-5, -10, -5, -16, -19, -16, -19, -10, -19, -4, -5, -4)
+velocidad = 0.05
+
+[node name="ObstaculoBspline" parent="." instance=ExtResource("2")]
+tipo = 1
+puntos = PackedVector2Array(6, -6, 10, -4, 16, -6, 20, -10, 18, -16, 14, -14, 10, -20, 6, -18, 5, -12)
+velocidad = 0.04
