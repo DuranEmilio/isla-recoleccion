@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://mundo/mundo.gd" id="1"]
+
+[sub_resource type="PlaneMesh" id="Mesh_piso"]
+size = Vector2(80, 80)
+
+[sub_resource type="WorldBoundaryShape3D" id="Shape_piso"]
+
+[node name="Mundo" type="Node3D" groups=["mundo"]]
+script = ExtResource("1")
+
+[node name="PisoTemporal" type="StaticBody3D" parent="."]
+
+[node name="Forma" type="CollisionShape3D" parent="PisoTemporal"]
+shape = SubResource("Shape_piso")
+
+[node name="Malla" type="MeshInstance3D" parent="PisoTemporal"]
+mesh = SubResource("Mesh_piso")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 10, 0)
+shadow_enabled = true

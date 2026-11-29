@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://mundo/mundo.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://personaje/personaje.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://juego/juego.tscn" id="4"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Mundo" parent="." instance=ExtResource("2")]
+
+[node name="Personaje" parent="." instance=ExtResource("3")]
+
+[node name="Juego" parent="." instance=ExtResource("4")]
