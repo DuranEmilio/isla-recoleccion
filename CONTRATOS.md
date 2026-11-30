@@ -38,6 +38,8 @@ Main (Node3D, main.gd)
 - Recolectables: `Area3D` en la capa 3 con máscara 2; detectan `body_entered` de cuerpos en el grupo `jugador`.
 - Obstáculos: capa 4 con máscara 2; detectan al jugador igual. Recorren una curva Bézier o B-spline evaluada con código propio.
 - Coloca los objetos sobre el terreno con `get_tree().get_first_node_in_group("mundo").altura(x, z)`.
+- Lee la posición del jugador con `get_tree().get_first_node_in_group("jugador").global_position` (p. ej. para detectar la caída al agua: y < −0.5).
+- Zonas reservadas: recorridos de los obstáculos en x∈[−19, −5], z∈[−16, −4] y x∈[5, 20], z∈[−20, −4], y un radio de 4 m alrededor del inicio (0, 0). Ni los árboles de Mundo ni los recolectables van ahí.
 - Al terminar: `get_tree().paused = true`. El HUD y las pantallas usan `process_mode = PROCESS_MODE_ALWAYS`.
 - Reiniciar con la acción `reiniciar`: `get_tree().paused = false` y `get_tree().reload_current_scene()`.
 
