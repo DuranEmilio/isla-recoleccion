@@ -1,6 +1,6 @@
 extends CharacterBody3D
-# Personaje: camina con el teclado, salta con gravedad propia y lo sigue una
-# cámara suavizada. La matemática está en funciones "static" pequeñas (al final)
+# Personaje: camina con el teclado, salta con gravedad propia, se anima por
+# cuadros clave y lo sigue una cámara suavizada. La matemática está en funciones "static" pequeñas (al final)
 # para que personaje/pruebas/prueba_movimiento.gd las pueda probar sin jugar.
 
 ## Rapidez al caminar, en m/s.
@@ -16,6 +16,7 @@ extends CharacterBody3D
 
 @onready var camara: Camera3D = $Camara
 @onready var cuerpo: Node3D = $Cuerpo
+@onready var animacion: AnimationPlayer = $Animacion
 
 
 func _ready() -> void:
@@ -57,6 +58,11 @@ func _physics_process(delta: float) -> void:
 	camara.global_position = seguir(camara.global_position, objetivo, suavizado_camara, delta)
 	camara.look_at(global_position + Vector3.UP)
 
+	# 6) Animación según la rapidez horizontal |(vx, vz)| y si pisa el suelo.
+	#    play() con la animación que ya suena no la reinicia: solo la sigue.
+	var rapidez := Vector2(velocity.x, velocity.z).length()
+	animacion.play(elegir_animacion(rapidez, is_on_floor()))
+
 
 # Pone la cámara directo en su lugar (sin suavizado), solo al empezar.
 func _colocar_camara() -> void:
@@ -92,3 +98,12 @@ static func angulo_hacia(d: Vector3) -> float:
 static func seguir(actual: Vector3, objetivo: Vector3, k: float, dt: float) -> Vector3:
 	var factor := 1.0 - exp(-k * dt)
 	return actual.lerp(objetivo, factor)  # actual + (objetivo − actual) · factor
+
+
+## Qué animación toca: en el aire "saltar"; en el piso, "quieto" si la rapidez es casi 0 y si no "caminar".
+static func elegir_animacion(rapidez: float, en_piso: bool) -> String:
+	if not en_piso:
+		return "saltar"
+	if rapidez < 0.1:  # m/s: menos que esto cuenta como quieto
+		return "quieto"
+	return "caminar"
