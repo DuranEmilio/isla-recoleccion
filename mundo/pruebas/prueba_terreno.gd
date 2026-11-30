@@ -37,13 +37,23 @@ func _initialize() -> void:
 	var normales: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	comprobar("vértices = (N+1)² = %d (hay %d)" % [(n + 1) * (n + 1), vertices.size()], vertices.size() == (n + 1) * (n + 1))
-	comprobar("triángulos = 2·N² = %d (hay %d)" % [2 * n * n, indices.size() / 3.0],indices.size() == 6 * n * n)
+	comprobar("triángulos = 2·N² = %d (hay %d)" % [2 * n * n, indices.size() / 3.0], indices.size() == 6 * n * n)
 
 	var malas: int = 0
 	for v: Vector3 in normales:
 		if absf(v.length() - 1.0) > 0.001 or v.y <= 0.0:
 			malas += 1
 	comprobar("normales unitarias y con y > 0 (caras hacia arriba)", normales.size() == vertices.size() and malas == 0)
+
+	# UVs: una por vértice, UV = (x, z) / METROS_POR_TEXTURA. El último vértice es (40, 40) → (10, 10).
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	comprobar("UVs: una por vértice y UV = (x, z)/%s" % Mundo.METROS_POR_TEXTURA,
+		uvs.size() == vertices.size() and uvs[uvs.size() - 1].is_equal_approx(Vector2(mitad, mitad) / Mundo.METROS_POR_TEXTURA))
+	var textura: Texture2D = mundo.get_node("Terreno/Malla").material_override.albedo_texture
+	comprobar("textura del terreno generada por código (ImageTexture 64×64)",
+		textura is ImageTexture and textura.get_width() == 64 and textura.get_height() == 64)
+	var agua: ShaderMaterial = mundo.get_node("Agua").get_surface_override_material(0)
+	comprobar("el agua usa nuestro shader agua.gdshader", agua.shader.resource_path == "res://mundo/agua.gdshader")
 
 	# Colisión: un rayo hacia abajo en la capa 1 debe chocar con el terreno en altura(0, 0).
 	await physics_frame

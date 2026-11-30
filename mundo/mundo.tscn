@@ -1,20 +1,39 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://mundo/mundo.gd" id="1"]
+[ext_resource type="Shader" path="res://mundo/agua.gdshader" id="2"]
+[ext_resource type="Script" path="res://mundo/arboles.gd" id="3"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_terreno"]
 vertex_color_use_as_albedo = true
+metallic_specular = 0.3
+roughness = 0.9
 
 [sub_resource type="PlaneMesh" id="Mesh_agua"]
 size = Vector2(2000, 2000)
 
-[sub_resource type="StandardMaterial3D" id="Mat_agua"]
-albedo_color = Color(0.12, 0.38, 0.62, 1)
-roughness = 0.2
+[sub_resource type="ShaderMaterial" id="Mat_agua"]
+shader = ExtResource("2")
+
+[sub_resource type="StandardMaterial3D" id="Mat_arboles"]
+vertex_color_use_as_albedo = true
+metallic_specular = 0.2
+
+[sub_resource type="SphereMesh" id="Mesh_brasa"]
+radius = 0.35
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_brasa"]
+albedo_color = Color(1, 0.45, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.1, 1)
+emission_energy_multiplier = 2.0
 
 [sub_resource type="ProceduralSkyMaterial" id="Cielo_mat"]
 sky_top_color = Color(0.22, 0.47, 0.85, 1)
 sky_horizon_color = Color(0.66, 0.79, 0.92, 1)
+ground_bottom_color = Color(0.12, 0.45, 0.85, 1)
+ground_horizon_color = Color(0.12, 0.45, 0.85, 1)
 
 [sub_resource type="Sky" id="Cielo"]
 sky_material = SubResource("Cielo_mat")
@@ -22,6 +41,7 @@ sky_material = SubResource("Cielo_mat")
 [sub_resource type="Environment" id="Ambiente"]
 background_mode = 2
 sky = SubResource("Cielo")
+ambient_light_source = 3
 
 [node name="Mundo" type="Node3D" groups=["mundo"]]
 script = ExtResource("1")
@@ -37,9 +57,26 @@ material_override = SubResource("Mat_terreno")
 mesh = SubResource("Mesh_agua")
 surface_material_override/0 = SubResource("Mat_agua")
 
+[node name="Arboles" type="MeshInstance3D" parent="."]
+material_override = SubResource("Mat_arboles")
+script = ExtResource("3")
+
 [node name="Sol" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.5, -0.496732, 0.709407, 0, 0.819152, 0.573576, -0.866025, -0.286788, 0.409576, 0, 20, 0)
 shadow_enabled = true
+
+[node name="Fogata" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3, 9)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 4.0
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="Brasa" type="MeshInstance3D" parent="Fogata"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_brasa")
+surface_material_override/0 = SubResource("Mat_brasa")
 
 [node name="Entorno" type="WorldEnvironment" parent="."]
 environment = SubResource("Ambiente")
