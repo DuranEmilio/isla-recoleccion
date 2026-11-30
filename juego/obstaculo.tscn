@@ -13,7 +13,8 @@ material = SubResource("Material_rojo")
 radius = 0.8
 height = 1.6
 
-[node name="Obstaculo" type="Area3D"]
+[node name="Obstaculo" type="Area3D" groups=["obstaculos"]]
+process_mode = 1
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("1")

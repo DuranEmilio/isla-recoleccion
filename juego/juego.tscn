@@ -1,9 +1,11 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://juego/juego.gd" id="1"]
 [ext_resource type="PackedScene" path="res://juego/obstaculo.tscn" id="2"]
+[ext_resource type="Script" path="res://juego/hud.gd" id="3"]
 
 [node name="Juego" type="Node"]
+process_mode = 3
 script = ExtResource("1")
 
 [node name="ObstaculoBezier" parent="." instance=ExtResource("2")]
@@ -15,3 +17,8 @@ velocidad = 0.05
 tipo = 1
 puntos = PackedVector2Array(6, -6, 10, -4, 16, -6, 20, -10, 18, -16, 14, -14, 10, -20, 6, -18, 5, -12)
 velocidad = 0.04
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+mouse_filter = 2
+script = ExtResource("3")

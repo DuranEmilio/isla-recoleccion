@@ -5,6 +5,7 @@
 [node name="PruebaObstaculos" type="Node3D"]
 
 [node name="Juego" parent="." instance=ExtResource("1")]
+tiempo_limite = 100000.0
 
 [node name="CamaraArriba" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 40, -12)
